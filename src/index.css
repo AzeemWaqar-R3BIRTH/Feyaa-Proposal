@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --feyaa-rose: #EA8B89;
+  --feyaa-rose-ink: #B54F4D;
+  --feyaa-rose-soft: #F9EAE9;
+  --feyaa-espresso: #1C1514;
+  --feyaa-cacao: #2A201F;
+  --feyaa-alabaster: #FBF8F6;
+  --feyaa-travertine: #F3ECE8;
+  --feyaa-ink: #1C1514;
+  --feyaa-muted: #645654;
+  --feyaa-border: rgba(28, 21, 20, 0.1);
+  --rex-teal: #094643;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #1C1514 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-break-before {
+    break-before: page;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+}
