@@ -35,16 +35,16 @@ export const CLIENT_PROFILE = {
 };
 
 export const IMAGES = {
-  heroCafe: '/src/assets/images/feyaa_hero_cafe_1798547204624.jpg',
-  signatureTable: '/src/assets/images/feyaa_signature_table_1798547207063.jpg',
-  espressoTiramisu: '/src/assets/images/feyaa_espresso_tiramisu_1798547204659.jpg',
-  upperDeck: '/src/assets/images/feyaa_upper_deck_1798547207801.jpg',
-  feyaaLogoRose: '/assets/logos/feyaa-rose.png',
-  feyaaLogoIvory: '/assets/logos/feyaa-ivory.png',
-  feyaaLogoEspresso: '/src/assets/logos/feyaa-espresso.png',
-  rexLogoIvory: '/assets/logos/rex-ivory.png',
-  rexLogoEspresso: '/assets/logos/rex-espresso.png',
-  rexLogoTeal: '/assets/logos/rex-teal.png',
+  heroCafe: './src/assets/images/feyaa_hero_cafe_1798547204624.jpg',
+  signatureTable: './src/assets/images/feyaa_signature_table_1798547207063.jpg',
+  espressoTiramisu: './src/assets/images/feyaa_espresso_tiramisu_1798547204659.jpg',
+  upperDeck: './src/assets/images/feyaa_upper_deck_1798547207801.jpg',
+  feyaaLogoRose: './assets/logos/feyaa-rose.png',
+  feyaaLogoIvory: './assets/logos/feyaa-ivory.png',
+  feyaaLogoEspresso: './assets/logos/feyaa-espresso.png',
+  rexLogoIvory: './assets/logos/rex-ivory.png',
+  rexLogoEspresso: './assets/logos/rex-espresso.png',
+  rexLogoTeal: './assets/logos/rex-teal.png',
 };
 
 export const CHAPTER_ONE_DATA = {
