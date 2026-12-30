@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  calculateInvestmentSummary,
+  calculatePackageTotal,
+  calculateScratchRevealState,
   filterStations,
   formatCurrency,
   stepStationId,
   validateBookingInput,
-  type AddOnOption,
   type GrowthStation,
 } from './proposalMath';
 
@@ -54,27 +54,10 @@ const sampleStations: GrowthStation[] = [
     coordinates: { x: 80, y: 30 },
     layerDepth: 3,
     problemSolved: 'Quiet daytime tables',
-    executionStrategy: 'Geo-fenced campaigns',
+    executionStrategy: 'Geo fenced campaigns',
     monthlyActivities: ['Campaign optimization'],
     commercialContribution: 'Higher weekday occupancy',
     indicators: ['Cost per booking'],
-  },
-];
-
-const sampleAddOns: AddOnOption[] = [
-  {
-    id: 'web',
-    title: 'Standalone Digital Menu & Table Portal',
-    billingType: 'one_time',
-    pricePkr: 145000,
-    summary: 'Custom feyaa.pk web experience',
-  },
-  {
-    id: 'events',
-    title: 'Upper-Deck Private Events Kit',
-    billingType: 'monthly',
-    pricePkr: 45000,
-    summary: 'Dedicated booking assets',
   },
 ];
 
@@ -91,24 +74,19 @@ test('stepStationId wraps cleanly forward and backward', () => {
   assert.equal(stepStationId(sampleStations, 's1', 'prev'), 's3');
 });
 
-test('calculateInvestmentSummary computes retainer, one-time, and recurring add-ons', () => {
-  const summary = calculateInvestmentSummary({
-    monthlyRetainerPkr: 240000,
+test('calculatePackageTotal computes all inclusive 3 month total at PKR 350,000', () => {
+  const result = calculatePackageTotal({
+    monthlyRetainerPkr: 350000,
     engagementMonths: 3,
-    addOns: sampleAddOns,
-    selectedAddOnIds: ['web', 'events'],
-    recommendedMonthlyAdSpendPkr: 120000,
   });
 
-  assert.equal(summary.recurringAddOnsPkr, 45000);
-  assert.equal(summary.oneTimeAddOnsPkr, 145000);
-  assert.equal(summary.monthlyAgencyTotalPkr, 285000);
-  assert.equal(summary.firstMonthCashOutlayExAdSpendPkr, 430000);
-  assert.equal(summary.initialTermAgencyTotalPkr, 285000 * 3 + 145000);
+  assert.equal(result.monthlyRetainerPkr, 350000);
+  assert.equal(result.engagementMonths, 3);
+  assert.equal(result.initialTermTotalPkr, 1050000);
 });
 
 test('formatCurrency formats PKR and USD cleanly', () => {
-  assert.equal(formatCurrency(240000, 'PKR'), 'PKR 240,000');
+  assert.equal(formatCurrency(350000, 'PKR'), 'PKR 350,000');
   assert.equal(formatCurrency(278000, 'USD'), '$1,000');
 });
 
@@ -116,7 +94,7 @@ test('validateBookingInput rejects invalid input and accepts valid details', () 
   const invalid = validateBookingInput({
     fullName: 'A',
     roleOrRelation: 'Owner',
-    email: 'not-an-email',
+    email: 'invalid',
     phone: '123',
     preferredDate: '',
     notes: '',
@@ -133,8 +111,22 @@ test('validateBookingInput rejects invalid input and accepts valid details', () 
     email: 'sarah@feyaa.pk',
     phone: '+92 300 1234567',
     preferredDate: '2027-01-05',
-    notes: 'Interested in Phase 1 launch',
+    notes: 'Ready to review kickoff schedule',
   });
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.errors, {});
+});
+
+test('calculateScratchRevealState unlocks at threshold and clamps bounds', () => {
+  const locked = calculateScratchRevealState(40, 100, 0.45);
+  assert.equal(locked.percentage, 40);
+  assert.equal(locked.unlocked, false);
+
+  const unlocked = calculateScratchRevealState(45, 100, 0.45);
+  assert.equal(unlocked.percentage, 45);
+  assert.equal(unlocked.unlocked, true);
+
+  const clamped = calculateScratchRevealState(150, 100, 0.45);
+  assert.equal(clamped.percentage, 100);
+  assert.equal(clamped.unlocked, true);
 });

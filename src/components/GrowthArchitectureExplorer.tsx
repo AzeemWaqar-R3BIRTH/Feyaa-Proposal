@@ -56,15 +56,15 @@ export const GrowthArchitectureExplorer: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Chapter Header */}
-        <div className="max-w-3xl mb-10">
-          <p className="text-xs font-medium text-[#EA8B89] tracking-wide mb-3">
-            Chapter 04 · The Eight-Layer Growth Architecture
+        <div className="max-w-2xl mb-10">
+          <p className="text-xs font-medium text-[#EA8B89] tracking-wide mb-2.5">
+            Chapter 04 · Eight Layer Growth Architecture
           </p>
-          <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#FBF8F6] [text-wrap:balance] mb-4">
-            An Architectural Growth Blueprint Built Around 61-C Zulfiqar Avenue
+          <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#FBF8F6] [text-wrap:balance] mb-3">
+            How Every Included Service Connects
           </h2>
           <p className="text-base text-[#FBF8F6]/75 leading-relaxed">
-            Explore how Feyáa’s physical venue—ground espresso bar, culinary pass, and 45-seat upper deck—connects with local search, paid acquisition, and retention. Select any station below.
+            Select any station below to see its role across content, paid reach, local maps, and direct table bookings.
           </p>
         </div>
 
@@ -212,8 +212,8 @@ export const GrowthArchitectureExplorer: React.FC = () => {
               {/* Layer Labels */}
               <div className="relative z-10 pointer-events-none flex flex-col justify-between h-full text-[11px] text-[#FBF8F6]/45 font-mono-tabular">
                 <div className="pl-2 pt-1">Layer 01 · Brand, Social & Paid Demand</div>
-                <div className="pl-2">Layer 02 · Espresso Bar, Kitchen & Creator Table</div>
-                <div className="pl-2 pb-1">Layer 03 · Maps Discovery, Web Portal & Retention</div>
+                <div className="pl-2">Layer 02 · Ground Lounge, Kitchen & Creator Table</div>
+                <div className="pl-2 pb-1">Layer 03 · Local Maps, Booking Flow & Reporting</div>
               </div>
 
               {/* Interactive Station Nodes */}
@@ -325,7 +325,7 @@ export const GrowthArchitectureExplorer: React.FC = () => {
                   <ul className="space-y-1.5 text-[#FBF8F6]/80">
                     {activeStation.monthlyActivities.map((act) => (
                       <li key={act} className="flex items-start gap-2.5">
-                        <span aria-hidden="true" className="text-[#EA8B89] mt-1 text-xs">—</span>
+                        <span aria-hidden="true" className="text-[#EA8B89] mt-1 text-xs">•</span>
                         <span>{act}</span>
                       </li>
                     ))}

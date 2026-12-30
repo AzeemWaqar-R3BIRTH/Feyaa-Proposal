@@ -5,12 +5,11 @@ import {
   AUDIT_DATA,
   CHAPTER_ONE_DATA,
   CLIENT_PROFILE,
-  CONTENT_PILLARS,
   DISCOVERY_JOURNEY_STAGES,
-  IMAGES,
+  MONTHLY_DELIVERABLES,
 } from './data/feyaaProposalData';
 import { FeyaaLogo, RexMediaLogo } from './components/SeamlessLogos';
-import { EspressoIntro } from './components/EspressoIntro';
+import { FeyaaAtelierIntro } from './components/FeyaaAtelierIntro';
 import { TopBar } from './components/TopBar';
 import { GrowthArchitectureExplorer } from './components/GrowthArchitectureExplorer';
 import { CompetitiveLandscape } from './components/CompetitiveLandscape';
@@ -42,37 +41,33 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FBF8F6] text-[#1C1514]">
-      {/* Bespoke Industry Intro */}
       {!introDismissed && (
-        <EspressoIntro onComplete={() => setIntroDismissed(true)} />
+        <FeyaaAtelierIntro onComplete={() => setIntroDismissed(true)} />
       )}
 
-      {/* Interactive Web Proposal */}
       <div className="no-print">
         <TopBar onDownloadPdf={handleDownloadPdf} />
 
         <main>
-          {/* CHAPTER 01: THE BUSINESS OPPORTUNITY */}
-          <section id="chapter-01" className="pt-10 pb-20 sm:pt-14 sm:pb-28 bg-[#FBF8F6]">
+          {/* CHAPTER 01: THE OPPORTUNITY */}
+          <section id="chapter-01" className="pt-10 pb-16 sm:pt-12 sm:pb-24 bg-[#FBF8F6]">
             <div className="max-w-7xl mx-auto px-5 sm:px-8">
-              {/* Unboxed Editorial Brief Metadata */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#1C1514]/10 mb-10 text-xs text-[#645654]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#1C1514]/10 mb-10 text-xs text-[#645654]">
                 <span>
-                  Prepared exclusively for {CLIENT_PROFILE.name} ({CLIENT_PROFILE.handle}) · {CLIENT_PROFILE.address}
+                  Prepared for {CLIENT_PROFILE.name} ({CLIENT_PROFILE.handle}) · {CLIENT_PROFILE.address}
                 </span>
                 <span className="font-mono-tabular">
                   {CLIENT_PROFILE.hours} · {CLIENT_PROFILE.subdomain}
                 </span>
               </div>
 
-              {/* Balanced 2-Column Editorial Hero Split */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch mb-14">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch mb-12">
                 <div className="lg:col-span-7 flex flex-col justify-between">
                   <div>
-                    <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-4">
+                    <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-3">
                       {CHAPTER_ONE_DATA.eyebrow}
                     </p>
-                    <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#1C1514] leading-[1.08] [text-wrap:balance] mb-6">
+                    <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#1C1514] leading-[1.08] [text-wrap:balance] mb-5">
                       {CHAPTER_ONE_DATA.headline}
                     </h1>
                     <p className="text-base sm:text-lg text-[#645654] leading-relaxed max-w-2xl mb-8">
@@ -82,198 +77,138 @@ export default function App() {
 
                   <div className="flex flex-wrap items-center gap-4">
                     <a
-                      href="#chapter-04"
+                      href="#chapter-07"
                       className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#1C1514] hover:bg-[#322625] text-[#FBF8F6] text-sm font-semibold transition-colors whitespace-nowrap"
                     >
-                      <span>Explore Growth Architecture</span>
+                      <span>View Package & Scope</span>
                       <ArrowRight className="w-4 h-4" />
                     </a>
                     <a
-                      href="#chapter-07"
+                      href="#chapter-04"
                       className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-[#1C1514]/20 hover:border-[#B54F4D] text-sm font-medium text-[#1C1514] transition-colors whitespace-nowrap"
                     >
-                      View Commercial Scope
+                      Explore Growth Map
                     </a>
                   </div>
                 </div>
 
-                <div className="lg:col-span-5">
-                  <figure className="h-full min-h-[300px] rounded-xl overflow-hidden border border-[#1C1514]/10 bg-[#F3ECE8] relative">
-                    <img
-                      src={IMAGES.heroCafe}
-                      alt="Editorial cafe interior reflecting Feyáa’s warm dusty-rose and travertine hospitality aesthetic"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                    <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#1C1514]/85 via-[#1C1514]/45 to-transparent text-xs text-[#FBF8F6]/90">
-                      Illustrative creative direction · Aligned to Feyáa’s rose-coral (#EA8B89) and warm dining palette
-                    </figcaption>
-                  </figure>
-                </div>
-              </div>
+                {/* Verified Venue Snapshot Card */}
+                <div className="lg:col-span-5 rounded-xl bg-[#1C1514] text-[#FBF8F6] p-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between pb-4 border-b border-[#FBF8F6]/15 mb-5">
+                      <FeyaaLogo variant="rose" className="h-8 w-auto" />
+                      <span className="font-mono-tabular text-xs text-[#EA8B89]">
+                        Venue Snapshot
+                      </span>
+                    </div>
+                    <dl className="space-y-3.5 text-sm">
+                      <div className="pb-3 border-b border-[#FBF8F6]/10">
+                        <dt className="text-xs text-[#FBF8F6]/60 mb-0.5">Location</dt>
+                        <dd className="font-medium text-white">{CLIENT_PROFILE.fullAddress}</dd>
+                      </div>
+                      <div className="pb-3 border-b border-[#FBF8F6]/10">
+                        <dt className="text-xs text-[#FBF8F6]/60 mb-0.5">Space & Seating</dt>
+                        <dd className="font-medium text-white">{CLIENT_PROFILE.capacityNote}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-[#FBF8F6]/60 mb-0.5">Monthly Retainer</dt>
+                        <dd className="font-mono-tabular font-semibold text-[#EA8B89]">
+                          PKR 350,000 All Inclusive
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
 
-              {/* Full-Width Verified Venue Fact Strip */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 p-6 rounded-xl bg-[#F3ECE8] border border-[#1C1514]/10 mb-16">
-                <div>
-                  <div className="text-xs text-[#645654] mb-1">Verified Address</div>
-                  <div className="text-sm font-semibold text-[#1C1514]">
-                    61-C Zulfiqar Avenue, DHA Phase 8
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-[#645654] mb-1">Operating Hours</div>
-                  <div className="text-sm font-semibold text-[#1C1514] font-mono-tabular">
-                    12:00 PM – 1:00 AM Daily
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-[#645654] mb-1">Venue Architecture</div>
-                  <div className="text-sm font-semibold text-[#1C1514]">
-                    Multi-Floor + ~40–45 Guest Upper Deck
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-[#645654] mb-1">Signature Draw</div>
-                  <div className="text-sm font-semibold text-[#1C1514]">
-                    Baked Feta · Feyaa Palette · Triomisu
+                  <div className="pt-5 mt-5 border-t border-[#FBF8F6]/10 text-xs text-[#FBF8F6]/80">
+                    12 Reels & 8 static/carousel posts delivered monthly.
                   </div>
                 </div>
               </div>
 
-              {/* Consequences of Inaction vs. Immediate Gains */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                <div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514] mb-6">
-                    Four Costly Gaps of Leaving Digital Growth Unstructured
+              {/* Concise 3 vs 3 Gaps & Gains */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="space-y-3">
+                  <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514] mb-4">
+                    Gaps to Address
                   </h2>
-                  <div className="space-y-4">
-                    {CHAPTER_ONE_DATA.consequencesOfInaction.map((item, idx) => (
-                      <div
-                        key={item.title}
-                        className="p-5 rounded-xl bg-[#F3ECE8]/65 border border-[#1C1514]/10"
-                      >
-                        <div className="font-mono-tabular text-xs text-[#B54F4D] mb-1">
-                          0{idx + 1} · Risk Area
-                        </div>
-                        <h3 className="text-base font-semibold text-[#1C1514] mb-1.5">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm text-[#645654] leading-relaxed">{item.detail}</p>
+                  {CHAPTER_ONE_DATA.consequencesOfInaction.map((item, idx) => (
+                    <div
+                      key={item.title}
+                      className="p-5 rounded-xl bg-[#F3ECE8]/65 border border-[#1C1514]/10"
+                    >
+                      <div className="font-mono-tabular text-xs text-[#B54F4D] mb-1">
+                        0{idx + 1} · {item.title}
                       </div>
-                    ))}
-                  </div>
+                      <p className="text-sm text-[#645654] leading-relaxed">{item.detail}</p>
+                    </div>
+                  ))}
                 </div>
 
-                <div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514] mb-6">
-                    Four Immediate Commercial Gains We Target Together
+                <div className="space-y-3">
+                  <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514] mb-4">
+                    Core Outcomes Targeted
                   </h2>
-                  <div className="space-y-4">
-                    {CHAPTER_ONE_DATA.immediateGains.map((item, idx) => (
-                      <div
-                        key={item.title}
-                        className="p-5 rounded-xl bg-[#1C1514] text-[#FBF8F6] border border-[#1C1514]"
-                      >
-                        <div className="font-mono-tabular text-xs text-[#EA8B89] mb-1">
-                          0{idx + 1} · Target Outcome
-                        </div>
-                        <h3 className="text-base font-semibold text-[#FBF8F6] mb-1.5">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm text-[#FBF8F6]/75 leading-relaxed">{item.detail}</p>
+                  {CHAPTER_ONE_DATA.immediateGains.map((item, idx) => (
+                    <div
+                      key={item.title}
+                      className="p-5 rounded-xl bg-[#1C1514] text-[#FBF8F6]"
+                    >
+                      <div className="font-mono-tabular text-xs text-[#EA8B89] mb-1">
+                        0{idx + 1} · {item.title}
                       </div>
-                    ))}
-                  </div>
+                      <p className="text-sm text-[#FBF8F6]/80 leading-relaxed">{item.detail}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
           </section>
 
-          {/* CHAPTER 02: BRAND AUDIT & GROWTH OPPORTUNITIES */}
+          {/* CHAPTER 02: BRAND AUDIT */}
           <section
             id="chapter-02"
-            className="py-20 sm:py-28 bg-[#FBF8F6] border-t border-[#1C1514]/10"
+            className="py-16 sm:py-24 bg-[#FBF8F6] border-t border-[#1C1514]/10"
           >
             <div className="max-w-7xl mx-auto px-5 sm:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
-                <div className="lg:col-span-7">
-                  <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-3">
-                    Chapter 02 · Brand Audit & Growth Opportunities
-                  </p>
-                  <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1C1514] [text-wrap:balance] mb-4">
-                    Strong Culinary Equity Waiting for a Digital System to Match
-                  </h2>
-                  <p className="text-base text-[#645654] leading-relaxed">
-                    Every observation below distinguishes verified public facts from operational areas we audit directly during kickoff—never assuming problems without evidence.
-                  </p>
-                </div>
-
-                <div className="lg:col-span-5">
-                  <figure className="rounded-xl overflow-hidden border border-[#1C1514]/10 bg-[#F3ECE8] aspect-[4/3]">
-                    <img
-                      src={IMAGES.signatureTable}
-                      alt="Editorial spread inspired by Feyáa’s Baked Feta, trio of signature dips, and iced latte"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  </figure>
-                </div>
+              <div className="max-w-2xl mb-10">
+                <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-2.5">
+                  Chapter 02 · Brand Audit
+                </p>
+                <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1C1514] [text-wrap:balance] mb-3">
+                  Strengths Already Built vs. Immediate Headroom
+                </h2>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                {/* Assets Already Built */}
-                <div className="bg-[#F3ECE8]/60 border border-[#1C1514]/10 rounded-xl p-6 sm:p-8">
-                  <div className="pb-4 border-b border-[#1C1514]/10 mb-6">
-                    <span className="text-xs font-medium text-[#094643]">
-                      Verified Foundation
-                    </span>
-                    <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514] mt-1">
-                      Assets Already Built
-                    </h3>
-                  </div>
-                  <div className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="bg-[#F3ECE8]/60 border border-[#1C1514]/10 rounded-xl p-6 sm:p-7">
+                  <h3 className="font-display text-2xl font-semibold text-[#1C1514] pb-3 border-b border-[#1C1514]/10 mb-5">
+                    Assets Already Built
+                  </h3>
+                  <div className="space-y-4">
                     {AUDIT_DATA.assetsBuilt.map((asset) => (
-                      <div key={asset.title} className="pb-5 border-b border-[#1C1514]/10 last:border-none last:pb-0">
-                        <div className="flex items-baseline justify-between gap-4 mb-1.5">
-                          <h4 className="text-base font-semibold text-[#1C1514]">
-                            {asset.title}
-                          </h4>
-                          <span className="text-xs text-[#645654] shrink-0">
-                            {asset.evidence}
-                          </span>
+                      <div key={asset.title} className="pb-4 border-b border-[#1C1514]/10 last:border-none last:pb-0">
+                        <div className="flex items-baseline justify-between gap-4 mb-1">
+                          <h4 className="text-sm font-semibold text-[#1C1514]">{asset.title}</h4>
+                          <span className="text-xs text-[#645654] shrink-0">{asset.evidence}</span>
                         </div>
-                        <p className="text-sm text-[#645654] leading-relaxed">
-                          {asset.detail}
-                        </p>
+                        <p className="text-sm text-[#645654] leading-relaxed">{asset.detail}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Strategic Opportunities */}
-                <div className="bg-[#F9EAE9]/45 border border-[#B54F4D]/25 rounded-xl p-6 sm:p-8">
-                  <div className="pb-4 border-b border-[#1C1514]/10 mb-6">
-                    <span className="text-xs font-medium text-[#B54F4D]">
-                      Commercial Headroom
-                    </span>
-                    <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514] mt-1">
-                      Strategic Opportunities
-                    </h3>
-                  </div>
-                  <div className="space-y-6">
+                <div className="bg-[#F9EAE9]/45 border border-[#B54F4D]/25 rounded-xl p-6 sm:p-7">
+                  <h3 className="font-display text-2xl font-semibold text-[#1C1514] pb-3 border-b border-[#1C1514]/10 mb-5">
+                    Focus Opportunities
+                  </h3>
+                  <div className="space-y-4">
                     {AUDIT_DATA.strategicOpportunities.map((opp) => (
-                      <div key={opp.title} className="pb-5 border-b border-[#1C1514]/10 last:border-none last:pb-0">
-                        <div className="flex items-baseline justify-between gap-4 mb-1.5">
-                          <h4 className="text-base font-semibold text-[#1C1514]">
-                            {opp.title}
-                          </h4>
-                          <span className="text-xs text-[#B54F4D] font-medium shrink-0">
-                            {opp.status}
-                          </span>
+                      <div key={opp.title} className="pb-4 border-b border-[#1C1514]/10 last:border-none last:pb-0">
+                        <div className="flex items-baseline justify-between gap-4 mb-1">
+                          <h4 className="text-sm font-semibold text-[#1C1514]">{opp.title}</h4>
+                          <span className="text-xs text-[#B54F4D] font-medium shrink-0">{opp.status}</span>
                         </div>
-                        <p className="text-sm text-[#645654] leading-relaxed">
-                          {opp.detail}
-                        </p>
+                        <p className="text-sm text-[#645654] leading-relaxed">{opp.detail}</p>
                       </div>
                     ))}
                   </div>
@@ -285,26 +220,25 @@ export default function App() {
           {/* CHAPTER 03: COMPETITIVE LANDSCAPE */}
           <CompetitiveLandscape />
 
-          {/* CHAPTER 04: INTERACTIVE EIGHT-LAYER GROWTH ARCHITECTURE */}
+          {/* CHAPTER 04: INTERACTIVE GROWTH ARCHITECTURE */}
           <GrowthArchitectureExplorer />
 
-          {/* CHAPTER 05: DIGITAL DISCOVERY & CONVERSION */}
-          <section id="chapter-05" className="py-20 sm:py-28 bg-[#FBF8F6] border-t border-[#1C1514]/10">
+          {/* CHAPTER 05: DISCOVERY & DIRECT BOOKING FLOW */}
+          <section id="chapter-05" className="py-16 sm:py-24 bg-[#FBF8F6] border-t border-[#1C1514]/10">
             <div className="max-w-7xl mx-auto px-5 sm:px-8">
-              <div className="max-w-3xl mb-12">
-                <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-3">
-                  Chapter 05 · Digital Discovery & Conversion
+              <div className="max-w-2xl mb-10">
+                <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-2.5">
+                  Chapter 05 · Discovery & Direct Booking
                 </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1C1514] [text-wrap:balance] mb-4">
-                  Replacing Aggregator Dependency With a Direct Guest Journey
+                <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1C1514] [text-wrap:balance] mb-3">
+                  From Local Search to Confirmed Table
                 </h2>
                 <p className="text-base text-[#645654] leading-relaxed">
-                  From a Karachi diner typing "best cafe DHA Phase 8" to an intimate 30-person dinner booking on the upper deck—inspect each stage of the conversion architecture.
+                  Direct guest flow across Google Maps, Instagram DMs, and WhatsApp. Your existing website provider continues managing the site independently.
                 </p>
               </div>
 
-              {/* Interactive Stage Selector */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
                 {DISCOVERY_JOURNEY_STAGES.map((stage) => {
                   const active = stage.id === currentStage.id;
                   return (
@@ -319,12 +253,8 @@ export default function App() {
                           : 'bg-[#F3ECE8]/65 text-[#1C1514] border-[#1C1514]/10 hover:border-[#B54F4D]/50'
                       }`}
                     >
-                      <div
-                        className={`font-mono-tabular text-xs mb-1 ${
-                          active ? 'text-[#EA8B89]' : 'text-[#B54F4D]'
-                        }`}
-                      >
-                        Stage {stage.step}
+                      <div className={`font-mono-tabular text-xs mb-1 ${active ? 'text-[#EA8B89]' : 'text-[#B54F4D]'}`}>
+                        Step {stage.step}
                       </div>
                       <div className="text-sm font-semibold">{stage.label}</div>
                     </button>
@@ -332,110 +262,61 @@ export default function App() {
                 })}
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                <div className="lg:col-span-7 bg-[#F3ECE8]/70 border border-[#1C1514]/10 rounded-xl p-6 sm:p-9 flex flex-col justify-between">
-                  <div>
-                    <p className="text-xs font-medium text-[#B54F4D] mb-2">
-                      Touchpoints · {currentStage.channel}
-                    </p>
-                    <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514] mb-6">
-                      {currentStage.step}. {currentStage.label}
-                    </h3>
-
-                    <div className="space-y-5 text-sm">
-                      <div>
-                        <h4 className="text-xs font-semibold text-[#645654] mb-1.5">
-                          Current Guest Friction
-                        </h4>
-                        <p className="text-[#1C1514]/85 leading-relaxed">
-                          {currentStage.currentFriction}
-                        </p>
-                      </div>
-                      <div className="pt-4 border-t border-[#1C1514]/10">
-                        <h4 className="text-xs font-semibold text-[#B54F4D] mb-1.5">
-                          Rex Media Infrastructure
-                        </h4>
-                        <p className="text-[#1C1514] leading-relaxed">
-                          {currentStage.rexArchitecture}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <p className="text-xs text-[#645654] pt-6 mt-6 border-t border-[#1C1514]/10">
-                    Local SEO and AI search visibility (GEO/AIO) build durable discovery signals over 60–90 days; Rex Media structures verifiable metadata without making unauthentic ranking guarantees.
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#F3ECE8]/70 border border-[#1C1514]/10 rounded-xl p-6 sm:p-8">
+                <div>
+                  <p className="text-xs font-semibold text-[#645654] mb-1.5">
+                    Current Friction · {currentStage.channel}
+                  </p>
+                  <p className="text-sm text-[#1C1514]/85 leading-relaxed">
+                    {currentStage.currentFriction}
                   </p>
                 </div>
-
-                <div className="lg:col-span-5">
-                  <figure className="h-full min-h-[280px] rounded-xl overflow-hidden border border-[#1C1514]/10 bg-[#1C1514]">
-                    <img
-                      src={IMAGES.upperDeck}
-                      alt="Atmospheric evening upper deck table setting reflecting Feyáa’s 40 to 45 seat private dining potential"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  </figure>
+                <div className="md:border-l md:border-[#1C1514]/10 md:pl-6">
+                  <p className="text-xs font-semibold text-[#B54F4D] mb-1.5">
+                    Rex Media Implementation
+                  </p>
+                  <p className="text-sm text-[#1C1514] leading-relaxed">
+                    {currentStage.rexArchitecture}
+                  </p>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* CHAPTER 06: CONTENT, CAMPAIGNS & CUSTOMER RETENTION */}
+          {/* CHAPTER 06: MONTHLY CONTENT DELIVERABLES (ZERO REEL IDEAS) */}
           <section
             id="chapter-06"
-            className="py-20 sm:py-28 bg-[#F3ECE8] border-t border-[#1C1514]/10"
+            className="py-16 sm:py-24 bg-[#F3ECE8] border-t border-[#1C1514]/10"
           >
             <div className="max-w-7xl mx-auto px-5 sm:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
-                <div className="lg:col-span-5 order-2 lg:order-1">
-                  <figure className="rounded-xl overflow-hidden border border-[#1C1514]/10 bg-[#1C1514] aspect-[4/3]">
-                    <img
-                      src={IMAGES.espressoTiramisu}
-                      alt="Editorial close-up of classic layered tiramisu and specialty cortado coffee"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  </figure>
-                </div>
-
-                <div className="lg:col-span-7 order-1 lg:order-2">
-                  <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-3">
-                    Chapter 06 · Content, Campaigns & Customer Retention
-                  </p>
-                  <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1C1514] [text-wrap:balance] mb-4">
-                    Turning Signature Dishes Into Repeat Neighborhood Rituals
-                  </h2>
-                  <p className="text-base text-[#645654] leading-relaxed mb-6">
-                    Rather than generic coffee quotes, every shoot at 61-C Zulfiqar Avenue follows four commercial content pillars engineered to drive specific dayparts—afternoon espresso, dinner groups, and upper-deck private bookings.
-                  </p>
-                  <div className="text-xs text-[#645654]">
-                    Featured Hero Anchors: {CLIENT_PROFILE.signatureDishes.join(' · ')}
-                  </div>
-                </div>
+              <div className="max-w-2xl mb-10">
+                <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-2.5">
+                  Chapter 06 · Monthly Content Cadence
+                </p>
+                <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1C1514] [text-wrap:balance] mb-3">
+                  20 Branded Feed Assets Delivered Every Month
+                </h2>
+                <p className="text-base text-[#645654] leading-relaxed">
+                  Exact monthly output built around your brand standards, publishing schedule, and daypart commercial goals.
+                </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {CONTENT_PILLARS.map((pillar) => (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {MONTHLY_DELIVERABLES.map((item) => (
                   <div
-                    key={pillar.number}
-                    className="bg-[#FBF8F6] border border-[#1C1514]/10 rounded-xl p-6 flex flex-col justify-between"
+                    key={item.label}
+                    className="bg-[#FBF8F6] border border-[#1C1514]/10 rounded-xl p-7 flex flex-col justify-between"
                   >
                     <div>
-                      <div className="flex items-center justify-between text-xs mb-3">
-                        <span className="font-mono-tabular text-[#B54F4D] font-semibold">
-                          Pillar {pillar.number}
-                        </span>
-                        <span className="text-[#645654]">{pillar.cadence}</span>
+                      <div className="font-mono-tabular text-5xl font-semibold text-[#B54F4D] mb-3">
+                        {item.count}
                       </div>
-                      <h3 className="font-display text-2xl font-semibold text-[#1C1514] mb-3">
-                        {pillar.pillar}
+                      <h3 className="font-display text-2xl font-semibold text-[#1C1514] mb-2">
+                        {item.label}
                       </h3>
-                      <p className="text-sm text-[#645654] leading-relaxed mb-4">
-                        {pillar.focus}
+                      <p className="text-sm text-[#645654] leading-relaxed">
+                        {item.detail}
                       </p>
-                    </div>
-                    <div className="pt-4 border-t border-[#1C1514]/10 text-xs font-medium text-[#1C1514]">
-                      Goal: {pillar.objective}
                     </div>
                   </div>
                 ))}
@@ -447,16 +328,15 @@ export default function App() {
           <InvestmentAndBooking onDownloadPdf={handleDownloadPdf} />
         </main>
 
-        {/* Quiet Editorial Footer with Seamless Logos & Replay Intro */}
-        <footer className="bg-[#1C1514] text-[#FBF8F6] py-12 border-t border-[#FBF8F6]/10">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div className="space-y-3">
+        <footer className="bg-[#1C1514] text-[#FBF8F6] py-10 border-t border-[#FBF8F6]/10">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-2.5">
               <div className="flex items-center gap-4">
-                <FeyaaLogo variant="rose" className="h-9 w-auto" />
-                <span aria-hidden="true" className="w-px h-6 bg-[#FBF8F6]/20" />
+                <FeyaaLogo variant="rose" className="h-8 w-auto" />
+                <span aria-hidden="true" className="w-px h-5 bg-[#FBF8F6]/20" />
                 <RexMediaLogo variant="ivory" className="h-5 w-auto" />
               </div>
-              <p className="text-xs text-[#FBF8F6]/65 max-w-md">
+              <p className="text-xs text-[#FBF8F6]/65">
                 Prepared by {AGENCY_INFO.name} ({AGENCY_INFO.website}) for {CLIENT_PROFILE.name}, {CLIENT_PROFILE.address}.
               </p>
             </div>
@@ -494,7 +374,6 @@ export default function App() {
         </footer>
       </div>
 
-      {/* Print-Only A4 PDF Layout */}
       <PrintableProposalPdf />
     </div>
   );

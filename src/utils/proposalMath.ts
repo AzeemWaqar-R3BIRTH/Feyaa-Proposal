@@ -17,14 +17,6 @@ export interface GrowthStation {
   indicators: string[];
 }
 
-export interface AddOnOption {
-  id: string;
-  title: string;
-  billingType: 'one_time' | 'monthly';
-  pricePkr: number;
-  summary: string;
-}
-
 export interface BookingInput {
   fullName: string;
   roleOrRelation: string;
@@ -62,44 +54,20 @@ export function stepStationId(
   return stations[nextIndex].id;
 }
 
-export function calculateInvestmentSummary(params: {
+export function calculatePackageTotal(params: {
   monthlyRetainerPkr: number;
   engagementMonths: number;
-  addOns: AddOnOption[];
-  selectedAddOnIds: string[];
-  recommendedMonthlyAdSpendPkr: number;
 }): {
   monthlyRetainerPkr: number;
-  recurringAddOnsPkr: number;
-  oneTimeAddOnsPkr: number;
-  monthlyAgencyTotalPkr: number;
-  initialTermAgencyTotalPkr: number;
-  recommendedMonthlyAdSpendPkr: number;
-  firstMonthCashOutlayExAdSpendPkr: number;
+  engagementMonths: number;
+  initialTermTotalPkr: number;
 } {
-  const selected = params.addOns.filter((item) =>
-    params.selectedAddOnIds.includes(item.id),
-  );
-  const recurringAddOnsPkr = selected
-    .filter((a) => a.billingType === 'monthly')
-    .reduce((sum, a) => sum + a.pricePkr, 0);
-  const oneTimeAddOnsPkr = selected
-    .filter((a) => a.billingType === 'one_time')
-    .reduce((sum, a) => sum + a.pricePkr, 0);
-
-  const monthlyAgencyTotalPkr = params.monthlyRetainerPkr + recurringAddOnsPkr;
-  const initialTermAgencyTotalPkr =
-    monthlyAgencyTotalPkr * params.engagementMonths + oneTimeAddOnsPkr;
-  const firstMonthCashOutlayExAdSpendPkr = monthlyAgencyTotalPkr + oneTimeAddOnsPkr;
-
+  const safeMonths = Math.max(1, Math.round(params.engagementMonths));
+  const safeRetainer = Math.max(0, params.monthlyRetainerPkr);
   return {
-    monthlyRetainerPkr: params.monthlyRetainerPkr,
-    recurringAddOnsPkr,
-    oneTimeAddOnsPkr,
-    monthlyAgencyTotalPkr,
-    initialTermAgencyTotalPkr,
-    recommendedMonthlyAdSpendPkr: params.recommendedMonthlyAdSpendPkr,
-    firstMonthCashOutlayExAdSpendPkr,
+    monthlyRetainerPkr: safeRetainer,
+    engagementMonths: safeMonths,
+    initialTermTotalPkr: safeRetainer * safeMonths,
   };
 }
 
@@ -135,5 +103,22 @@ export function validateBookingInput(input: BookingInput): BookingValidationResu
   return {
     valid: Object.keys(errors).length === 0,
     errors,
+  };
+}
+
+export function calculateScratchRevealState(
+  clearedCells: number,
+  totalCells: number,
+  thresholdRatio = 0.45,
+): { ratio: number; percentage: number; unlocked: boolean } {
+  if (totalCells <= 0) {
+    return { ratio: 0, percentage: 0, unlocked: false };
+  }
+  const clamped = Math.max(0, Math.min(totalCells, clearedCells));
+  const ratio = clamped / totalCells;
+  return {
+    ratio,
+    percentage: Math.round(ratio * 100),
+    unlocked: ratio >= thresholdRatio,
   };
 }

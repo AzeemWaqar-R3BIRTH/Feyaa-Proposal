@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { COMPETITORS, COMPETITIVE_MOATS } from '../data/feyaaProposalData';
+import { COMPETITORS } from '../data/feyaaProposalData';
 
 export const CompetitiveLandscape: React.FC = () => {
   const [selectedCompetitorId, setSelectedCompetitorId] = useState<string>(COMPETITORS[0].id);
@@ -19,7 +19,7 @@ export const CompetitiveLandscape: React.FC = () => {
             How Zulfiqar Avenue & DHA Phase 8 Compete for Your Guest’s Evening
           </h2>
           <p className="text-base text-[#645654] leading-relaxed">
-            Feyáa does not compete with generic chains across town; it competes for daily coffee routines, brunch tables, and late-evening dessert gatherings within DHA Phase 8’s commercial grid.
+            Key neighbors competing for daytime seating, dining, and late evening gatherings in DHA Phase 8.
           </p>
         </div>
 
@@ -107,7 +107,7 @@ export const CompetitiveLandscape: React.FC = () => {
             </div>
 
             <p className="text-xs text-[#645654] pt-6 mt-6 border-t border-[#1C1514]/10">
-              Note: Based on public DHA Phase 8 directory, venue positioning, and verified review observations—no unverified competitor revenue or ad spend figures are assumed.
+              Note: Based on public DHA Phase 8 directory, venue positioning, and verified review observations, with no unverified competitor revenue or ad spend figures assumed.
             </p>
           </div>
         </div>
@@ -133,10 +133,10 @@ export const CompetitiveLandscape: React.FC = () => {
               <tbody className="divide-y divide-[#1C1514]/10">
                 <tr className="bg-[#F9EAE9]/45">
                   <td className="py-3.5 px-5 font-semibold text-[#1C1514]">Feyáa (Target Position)</td>
-                  <td className="py-3.5 px-5 text-[#1C1514]">Multi-Floor Cafe & Contemporary Bistro</td>
-                  <td className="py-3.5 px-5 font-mono-tabular text-xs text-[#1C1514]">12:00 PM – 1:00 AM</td>
+                  <td className="py-3.5 px-5 text-[#1C1514]">Multi Floor Cafe & Contemporary Bistro</td>
+                  <td className="py-3.5 px-5 font-mono-tabular text-xs text-[#1C1514]">12:00 PM to 1:00 AM</td>
                   <td className="py-3.5 px-5 text-[#B54F4D] font-medium">
-                    Espresso Craft + Signature Plates + 45-Seat Private Deck
+                    Culinary Plates + Signature Desserts + 45 Seat Private Deck
                   </td>
                 </tr>
                 {COMPETITORS.map((c) => (
@@ -152,28 +152,6 @@ export const CompetitiveLandscape: React.FC = () => {
           </div>
         </div>
 
-        {/* Three Defensible Moats */}
-        <div>
-          <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514] mb-6">
-            Three Competitive Advantages Feyáa Can Own
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {COMPETITIVE_MOATS.map((moat, idx) => (
-              <div
-                key={moat.title}
-                className="bg-[#FBF8F6] border border-[#1C1514]/10 rounded-xl p-6"
-              >
-                <div className="font-mono-tabular text-xs text-[#B54F4D] mb-2">
-                  0{idx + 1}
-                </div>
-                <h4 className="text-base font-semibold text-[#1C1514] mb-2">
-                  {moat.title}
-                </h4>
-                <p className="text-sm text-[#645654] leading-relaxed">{moat.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

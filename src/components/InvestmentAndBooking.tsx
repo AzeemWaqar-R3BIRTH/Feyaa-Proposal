@@ -13,11 +13,12 @@ import {
   ROADMAP_PHASES,
 } from '../data/feyaaProposalData';
 import {
-  calculateInvestmentSummary,
+  calculatePackageTotal,
   formatCurrency,
   validateBookingInput,
   type BookingInput,
 } from '../utils/proposalMath';
+import { ScratchOffPrivilege } from './ScratchOffPrivilege';
 
 interface InvestmentAndBookingProps {
   onDownloadPdf: () => void;
@@ -27,7 +28,7 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
   onDownloadPdf,
 }) => {
   const [currency, setCurrency] = useState<'PKR' | 'USD'>('PKR');
-  const [selectedAddOnIds, setSelectedAddOnIds] = useState<string[]>(['standalone-web']);
+  const [scratchUnlocked, setScratchUnlocked] = useState(false);
 
   const [bookingForm, setBookingForm] = useState<BookingInput>({
     fullName: '',
@@ -42,22 +43,13 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
   >({});
   const [bookingSubmitted, setBookingSubmitted] = useState<BookingInput | null>(null);
 
-  const toggleAddOn = (id: string) => {
-    setSelectedAddOnIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
-  };
-
   const summary = useMemo(
     () =>
-      calculateInvestmentSummary({
+      calculatePackageTotal({
         monthlyRetainerPkr: COMMERCIAL_CONFIG.monthlyRetainerPkr,
         engagementMonths: COMMERCIAL_CONFIG.initialEngagementMonths,
-        addOns: COMMERCIAL_CONFIG.addOns,
-        selectedAddOnIds,
-        recommendedMonthlyAdSpendPkr: COMMERCIAL_CONFIG.recommendedMonthlyAdSpendPkr,
       }),
-    [selectedAddOnIds],
+    [],
   );
 
   const handleBookingSubmit = (e: React.FormEvent) => {
@@ -73,26 +65,25 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
 
   return (
     <>
-      {/* CHAPTER 07: 90-DAY ROADMAP & COMMERCIAL INVESTMENT */}
+      {/* CHAPTER 07: 90 DAY ROADMAP & ALL INCLUSIVE PACKAGE */}
       <section
         id="chapter-07"
-        className="py-20 sm:py-28 bg-[#FBF8F6] border-t border-[#1C1514]/10"
+        className="py-16 sm:py-24 bg-[#FBF8F6] border-t border-[#1C1514]/10"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="max-w-3xl">
-              <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-3">
-                Chapter 07 · 90-Day Execution & Commercial Scope
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-2.5">
+                Chapter 07 · 90 Day Plan & Investment
               </p>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1C1514] [text-wrap:balance] mb-4">
-                A Structured 90-Day Rollout With Transparent Commercial Allocation
+              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1C1514] [text-wrap:balance] mb-3">
+                One All Inclusive Growth Package
               </h2>
               <p className="text-base text-[#645654] leading-relaxed">
-                Every service in the eight-layer architecture maps directly to a monthly deliverable cadence. Customize optional builds below to preview your initial 3-month partnership budget.
+                Straightforward monthly scope covering strategy, 12 Reels, 8 static or carousel posts, paid media management, local search, and reporting.
               </p>
             </div>
 
-            {/* Currency Switcher */}
             <div
               role="group"
               aria-label="Select display currency"
@@ -116,60 +107,44 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
             </div>
           </div>
 
-          {/* 90-Day Execution Phases */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
+          {/* Concise 90 Day Roadmap */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
             {ROADMAP_PHASES.map((item) => (
               <div
                 key={item.phase}
-                className="bg-[#F3ECE8]/70 border border-[#1C1514]/10 rounded-xl p-6 flex flex-col justify-between"
+                className="bg-[#F3ECE8]/70 border border-[#1C1514]/10 rounded-xl p-6"
               >
-                <div>
-                  <div className="font-mono-tabular text-xs font-medium text-[#B54F4D] mb-2">
-                    {item.phase}
-                  </div>
-                  <h3 className="font-display text-2xl font-semibold text-[#1C1514] mb-4">
-                    {item.title}
-                  </h3>
-                  <ul className="space-y-2.5 text-sm text-[#645654] mb-6">
-                    {item.deliverables.map((del) => (
-                      <li key={del} className="flex items-start gap-2.5">
-                        <span aria-hidden="true" className="text-[#B54F4D] mt-0.5">—</span>
-                        <span>{del}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="font-mono-tabular text-xs font-medium text-[#B54F4D] mb-1.5">
+                  {item.phase}
                 </div>
-                <div className="pt-4 border-t border-[#1C1514]/10 text-xs font-medium text-[#1C1514]">
-                  Milestone: {item.milestone}
-                </div>
+                <h3 className="font-display text-2xl font-semibold text-[#1C1514] mb-3.5">
+                  {item.title}
+                </h3>
+                <ul className="space-y-2 text-sm text-[#645654]">
+                  {item.deliverables.map((del) => (
+                    <li key={del} className="flex items-start gap-2.5">
+                      <span aria-hidden="true" className="text-[#B54F4D] mt-0.5">•</span>
+                      <span>{del}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
 
-          {/* Interactive Commercial Scope Configurator */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left 7 Cols: Core Retainer Inclusions + Optional Modular Add-Ons */}
-            <div className="lg:col-span-7 space-y-8">
-              <div className="bg-[#F3ECE8]/55 border border-[#1C1514]/10 rounded-xl p-6 sm:p-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-[#1C1514]/10 mb-6">
-                  <div>
-                    <p className="text-xs font-medium text-[#B54F4D]">
-                      Core Partnership Retainer · 3-Month Initial Term
-                    </p>
-                    <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514] mt-1">
-                      Eight-Layer Cafe Growth Program
-                    </h3>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#1C1514]">
-                      {formatCurrency(COMMERCIAL_CONFIG.monthlyRetainerPkr, currency)}
-                    </div>
-                    <div className="text-xs text-[#645654]">per month (ex. ad spend)</div>
-                  </div>
-                </div>
+          {/* Single All Inclusive Package Card (Zero Individual Service Prices, Zero Add Ons) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-7 bg-[#F3ECE8]/55 border border-[#1C1514]/10 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p className="text-xs font-medium text-[#B54F4D] mb-1.5">
+                  Included In Your Monthly Retainer
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514] mb-6">
+                  {COMMERCIAL_CONFIG.packageName}
+                </h3>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#1C1514]/90">
-                  {COMMERCIAL_CONFIG.retainerInclusions.map((inc) => (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-[#1C1514]">
+                  {COMMERCIAL_CONFIG.packageInclusions.map((inc) => (
                     <div key={inc} className="flex items-start gap-2.5">
                       <Check className="w-4 h-4 text-[#B54F4D] shrink-0 mt-0.5" />
                       <span>{inc}</span>
@@ -178,142 +153,55 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
                 </div>
               </div>
 
-              <div>
-                <h3 className="font-display text-2xl font-semibold text-[#1C1514] mb-2">
-                  Optional Modular Accelerators
-                </h3>
-                <p className="text-sm text-[#645654] mb-5">
-                  Select any optional deliverable below to include it in your commercial summary.
-                </p>
-
-                <div className="space-y-3">
-                  {COMMERCIAL_CONFIG.addOns.map((addon) => {
-                    const checked = selectedAddOnIds.includes(addon.id);
-                    return (
-                      <button
-                        key={addon.id}
-                        type="button"
-                        onClick={() => toggleAddOn(addon.id)}
-                        aria-pressed={checked}
-                        className={`w-full text-left p-5 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-4 ${
-                          checked
-                            ? 'bg-[#F9EAE9]/60 border-[#B54F4D]'
-                            : 'bg-[#FBF8F6] border-[#1C1514]/10 hover:border-[#1C1514]/30'
-                        }`}
-                      >
-                        <div className="flex items-start gap-3.5">
-                          <span
-                            aria-hidden="true"
-                            className={`mt-0.5 w-5 h-5 rounded flex items-center justify-center border shrink-0 ${
-                              checked
-                                ? 'bg-[#1C1514] border-[#1C1514] text-[#FBF8F6]'
-                                : 'border-[#1C1514]/25 bg-white'
-                            }`}
-                          >
-                            {checked && <Check className="w-3.5 h-3.5" />}
-                          </span>
-                          <div>
-                            <div className="text-sm font-semibold text-[#1C1514]">
-                              {addon.title}
-                            </div>
-                            <p className="text-xs text-[#645654] mt-1 leading-relaxed">
-                              {addon.summary}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="text-right shrink-0">
-                          <div className="font-mono-tabular text-sm font-semibold text-[#1C1514]">
-                            {formatCurrency(addon.pricePkr, currency)}
-                          </div>
-                          <div className="text-[11px] text-[#645654]">
-                            {addon.billingType === 'one_time' ? 'One-time' : 'Monthly'}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <p className="text-xs text-[#645654] pt-6 mt-6 border-t border-[#1C1514]/10">
+                Website management remains with Feyáa’s existing service provider and is excluded from this scope.
+              </p>
             </div>
 
-            {/* Right 5 Cols: Live Commercial Investment Summary */}
-            <div className="lg:col-span-5 bg-[#1C1514] text-[#FBF8F6] rounded-xl p-6 sm:p-8">
-              <p className="text-xs font-medium text-[#EA8B89] mb-2">
-                Configured Commercial Summary
-              </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-semibold mb-6">
-                Feyáa Growth Investment
-              </h3>
-
-              <dl className="space-y-4 text-sm pb-6 border-b border-[#FBF8F6]/15">
-                <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#FBF8F6]/75">Core Monthly Retainer</dt>
-                  <dd className="font-mono-tabular font-medium">
-                    {formatCurrency(summary.monthlyRetainerPkr, currency)} / mo
-                  </dd>
-                </div>
-
-                <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#FBF8F6]/75">Recurring Add-Ons</dt>
-                  <dd className="font-mono-tabular font-medium">
-                    {formatCurrency(summary.recurringAddOnsPkr, currency)} / mo
-                  </dd>
-                </div>
-
-                <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#FBF8F6]/75">One-Time Setup / Build Add-Ons</dt>
-                  <dd
-                    data-testid="one-time-total"
-                    className="font-mono-tabular font-medium text-[#EA8B89]"
-                  >
-                    {formatCurrency(summary.oneTimeAddOnsPkr, currency)}
-                  </dd>
-                </div>
-
-                <div className="pt-3 border-t border-[#FBF8F6]/10 flex items-center justify-between gap-4">
-                  <dt className="font-medium text-[#FBF8F6]">Monthly Agency Investment</dt>
-                  <dd
-                    data-testid="monthly-agency-total"
-                    className="font-mono-tabular text-lg font-semibold text-[#FBF8F6]"
-                  >
-                    {formatCurrency(summary.monthlyAgencyTotalPkr, currency)}
-                  </dd>
-                </div>
-
-                <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#FBF8F6]/75">3-Month Agency Total (Incl. One-Time)</dt>
-                  <dd
-                    data-testid="term-agency-total"
-                    className="font-mono-tabular font-semibold text-[#EA8B89]"
-                  >
-                    {formatCurrency(summary.initialTermAgencyTotalPkr, currency)}
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="py-5 border-b border-[#FBF8F6]/15 text-xs space-y-2">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-[#FBF8F6]/75">Recommended Separate Ad Spend</span>
-                  <span className="font-mono-tabular font-medium text-[#FBF8F6]">
-                    {formatCurrency(summary.recommendedMonthlyAdSpendPkr, currency)} / mo
-                  </span>
-                </div>
-                <p className="text-[#FBF8F6]/60 leading-relaxed">
-                  Paid directly to Meta & Google from Feyáa’s own billing method. Never bundled into agency fees.
+            <div className="lg:col-span-5 bg-[#1C1514] text-[#FBF8F6] rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p className="text-xs font-medium text-[#EA8B89] mb-2">
+                  Monthly Investment
                 </p>
-              </div>
+                <div
+                  data-testid="monthly-agency-total"
+                  className="font-mono-tabular text-4xl sm:text-5xl font-semibold text-white tracking-tight mb-1"
+                >
+                  {formatCurrency(summary.monthlyRetainerPkr, currency)}
+                </div>
+                <p className="text-xs text-[#FBF8F6]/70 pb-6 border-b border-[#FBF8F6]/15">
+                  Per month · All inclusive agency fee (ad spend billed directly to Meta & Google)
+                </p>
 
-              <div className="pt-6 space-y-3">
-                <h4 className="text-xs font-semibold text-[#EA8B89]">Commercial Terms</h4>
-                <ul className="space-y-2 text-xs text-[#FBF8F6]/75 leading-relaxed">
-                  {COMMERCIAL_CONFIG.terms.map((term) => (
-                    <li key={term} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="text-[#EA8B89]">·</span>
-                      <span>{term}</span>
-                    </li>
-                  ))}
-                </ul>
+                <dl className="py-5 space-y-3 text-sm border-b border-[#FBF8F6]/15">
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="text-[#FBF8F6]/75">Initial Term</dt>
+                    <dd className="font-mono-tabular font-medium text-white">
+                      {summary.engagementMonths} Months
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="text-[#FBF8F6]/75">3 Month Total Investment</dt>
+                    <dd
+                      data-testid="term-agency-total"
+                      className="font-mono-tabular font-semibold text-[#EA8B89]"
+                    >
+                      {formatCurrency(summary.initialTermTotalPkr, currency)}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="pt-5 space-y-2.5">
+                  <h4 className="text-xs font-semibold text-[#EA8B89]">Commercial Terms</h4>
+                  <ul className="space-y-2 text-xs text-[#FBF8F6]/80 leading-relaxed">
+                    {COMMERCIAL_CONFIG.terms.map((term) => (
+                      <li key={term} className="flex items-start gap-2">
+                        <span aria-hidden="true" className="text-[#EA8B89]">·</span>
+                        <span>{term}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
               <div className="mt-7 flex flex-col sm:flex-row gap-3">
@@ -321,7 +209,7 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
                   href="#chapter-08"
                   className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#EA8B89] hover:bg-[#df7b79] text-[#1C1514] text-sm font-semibold transition-colors whitespace-nowrap"
                 >
-                  <span>Book Strategy Review</span>
+                  <span>Schedule Kickoff</span>
                 </a>
                 <button
                   type="button"
@@ -337,26 +225,25 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
         </div>
       </section>
 
-      {/* CHAPTER 08: NEXT STEPS, LIVE STRATEGY BOOKING & DIRECT CONTACT */}
+      {/* CHAPTER 08: NEXT STEPS, DIRECT CONTACT & RELOCATED SCRATCH CARD */}
       <section
         id="chapter-08"
-        className="py-20 sm:py-28 bg-[#F3ECE8] border-t border-[#1C1514]/10"
+        className="py-16 sm:py-24 bg-[#F3ECE8] border-t border-[#1C1514]/10"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left 5 Cols: Partnership Initiation & Official Rex Media Channels */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
-              <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-3">
-                Chapter 08 · Next Steps & Review Session
+              <p className="text-xs font-medium text-[#B54F4D] tracking-wide mb-2.5">
+                Chapter 08 · Next Steps
               </p>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1C1514] [text-wrap:balance] mb-5">
-                Walk Through the Strategy Over Espresso at Zulfiqar Avenue
+              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#1C1514] [text-wrap:balance] mb-4">
+                Walk Through the Plan at 61C Zulfiqar Avenue
               </h2>
-              <p className="text-base text-[#645654] leading-relaxed mb-8">
-                Schedule a 30-minute review with Rex Media to align on Phase 1 priorities, confirm internal seating & food-cost targets, and lock your first two production shoot days at Feyáa.
+              <p className="text-base text-[#645654] leading-relaxed mb-7">
+                Book a 30 minute session with Rex Media to align on kickoff priorities and lock your Month 1 production calendar.
               </p>
 
-              <div className="space-y-4 border-t border-[#1C1514]/10 pt-6 text-sm">
+              <div className="space-y-3 border-t border-[#1C1514]/10 pt-6 text-sm">
                 <a
                   href={AGENCY_INFO.whatsappLink}
                   target="_blank"
@@ -407,34 +294,30 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
               </div>
             </div>
 
-            {/* Right 7 Cols: Interactive Strategy Review Booking Form */}
-            <div className="lg:col-span-7 bg-[#FBF8F6] border border-[#1C1514]/10 rounded-xl p-6 sm:p-9">
+            <div className="lg:col-span-7 bg-[#FBF8F6] border border-[#1C1514]/10 rounded-xl p-6 sm:p-8">
               {bookingSubmitted ? (
-                <div
-                  data-testid="booking-confirmation"
-                  className="py-8 space-y-5"
-                >
+                <div data-testid="booking-confirmation" className="py-6 space-y-5">
                   <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#094643]">
                     <CalendarCheck className="w-5 h-5" />
-                    <span>Strategy Review Request Recorded</span>
+                    <span>Review Request Recorded</span>
                   </div>
                   <h3 className="font-display text-3xl font-semibold text-[#1C1514]">
                     Thank you, {bookingSubmitted.fullName}.
                   </h3>
                   <p className="text-sm text-[#645654] leading-relaxed">
-                    Your preferred walkthrough date (<span className="font-mono-tabular text-[#1C1514] font-medium">{bookingSubmitted.preferredDate}</span>) and selected scope ({formatCurrency(summary.monthlyAgencyTotalPkr, currency)}/mo) are ready. Confirm instantly via WhatsApp or submit an updated date below.
+                    Your preferred date (<span className="font-mono-tabular text-[#1C1514] font-medium">{bookingSubmitted.preferredDate}</span>) for the {formatCurrency(summary.monthlyRetainerPkr, currency)}/mo all inclusive package is ready to confirm via WhatsApp.
                   </p>
                   <div className="flex flex-wrap gap-3 pt-2">
                     <a
                       href={`${AGENCY_INFO.whatsappLink}?text=${encodeURIComponent(
-                        `Hello Rex Media, this is ${bookingSubmitted.fullName} from Feyaa Cafe. We would like to review the digital growth proposal on ${bookingSubmitted.preferredDate}.`,
+                        `Hello Rex Media, this is ${bookingSubmitted.fullName} from Feyaa Cafe. We would like to review the PKR 350,000 monthly growth proposal on ${bookingSubmitted.preferredDate}.`,
                       )}`}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#1C1514] text-[#FBF8F6] text-sm font-medium hover:bg-[#322625] transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>Send Confirmation on WhatsApp</span>
+                      <span>Confirm on WhatsApp</span>
                     </a>
                     <button
                       type="button"
@@ -446,31 +329,26 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleBookingSubmit} noValidate className="space-y-5">
+                <form onSubmit={handleBookingSubmit} noValidate className="space-y-4">
                   <div className="pb-4 border-b border-[#1C1514]/10">
                     <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1C1514]">
                       Schedule Proposal Review
                     </h3>
                     <p className="text-xs text-[#645654] mt-1">
-                      Includes your configured investment ({formatCurrency(summary.monthlyAgencyTotalPkr, currency)}/mo · {selectedAddOnIds.length} selected add-on{selectedAddOnIds.length === 1 ? '' : 's'}).
+                      All inclusive retainer: {formatCurrency(summary.monthlyRetainerPkr, currency)}/mo · 12 Reels & 8 static/carousel posts.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label
-                        htmlFor="booking-name"
-                        className="block text-xs font-medium text-[#1C1514] mb-1.5"
-                      >
+                      <label htmlFor="booking-name" className="block text-xs font-medium text-[#1C1514] mb-1.5">
                         Full Name *
                       </label>
                       <input
                         id="booking-name"
                         type="text"
                         value={bookingForm.fullName}
-                        onChange={(e) =>
-                          setBookingForm((p) => ({ ...p, fullName: e.target.value }))
-                        }
+                        onChange={(e) => setBookingForm((p) => ({ ...p, fullName: e.target.value }))}
                         placeholder="e.g. Ayesha Siddiqui"
                         className="w-full px-3.5 py-2.5 rounded-lg border border-[#1C1514]/20 bg-white text-sm text-[#1C1514] focus:outline-none focus:border-[#B54F4D]"
                       />
@@ -482,19 +360,14 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="booking-role"
-                        className="block text-xs font-medium text-[#1C1514] mb-1.5"
-                      >
+                      <label htmlFor="booking-role" className="block text-xs font-medium text-[#1C1514] mb-1.5">
                         Role at Feyáa
                       </label>
                       <input
                         id="booking-role"
                         type="text"
                         value={bookingForm.roleOrRelation}
-                        onChange={(e) =>
-                          setBookingForm((p) => ({ ...p, roleOrRelation: e.target.value }))
-                        }
+                        onChange={(e) => setBookingForm((p) => ({ ...p, roleOrRelation: e.target.value }))}
                         placeholder="e.g. Managing Partner / GM"
                         className="w-full px-3.5 py-2.5 rounded-lg border border-[#1C1514]/20 bg-white text-sm text-[#1C1514] focus:outline-none focus:border-[#B54F4D]"
                       />
@@ -503,20 +376,15 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label
-                        htmlFor="booking-email"
-                        className="block text-xs font-medium text-[#1C1514] mb-1.5"
-                      >
+                      <label htmlFor="booking-email" className="block text-xs font-medium text-[#1C1514] mb-1.5">
                         Email Address *
                       </label>
                       <input
                         id="booking-email"
                         type="email"
                         value={bookingForm.email}
-                        onChange={(e) =>
-                          setBookingForm((p) => ({ ...p, email: e.target.value }))
-                        }
-                        placeholder="name@feyaa.pk"
+                        onChange={(e) => setBookingForm((p) => ({ ...p, email: e.target.value }))}
+                        placeholder="yourname@company.com"
                         className="w-full px-3.5 py-2.5 rounded-lg border border-[#1C1514]/20 bg-white text-sm text-[#1C1514] focus:outline-none focus:border-[#B54F4D]"
                       />
                       {formErrors.email && (
@@ -527,19 +395,14 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="booking-phone"
-                        className="block text-xs font-medium text-[#1C1514] mb-1.5"
-                      >
+                      <label htmlFor="booking-phone" className="block text-xs font-medium text-[#1C1514] mb-1.5">
                         WhatsApp / Phone *
                       </label>
                       <input
                         id="booking-phone"
                         type="tel"
                         value={bookingForm.phone}
-                        onChange={(e) =>
-                          setBookingForm((p) => ({ ...p, phone: e.target.value }))
-                        }
+                        onChange={(e) => setBookingForm((p) => ({ ...p, phone: e.target.value }))}
                         placeholder="+92 300 0000000"
                         className="w-full px-3.5 py-2.5 rounded-lg border border-[#1C1514]/20 bg-white text-sm text-[#1C1514] focus:outline-none focus:border-[#B54F4D]"
                       />
@@ -552,19 +415,14 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="booking-date"
-                      className="block text-xs font-medium text-[#1C1514] mb-1.5"
-                    >
+                    <label htmlFor="booking-date" className="block text-xs font-medium text-[#1C1514] mb-1.5">
                       Preferred Review Date *
                     </label>
                     <input
                       id="booking-date"
                       type="date"
                       value={bookingForm.preferredDate}
-                      onChange={(e) =>
-                        setBookingForm((p) => ({ ...p, preferredDate: e.target.value }))
-                      }
+                      onChange={(e) => setBookingForm((p) => ({ ...p, preferredDate: e.target.value }))}
                       className="w-full px-3.5 py-2.5 rounded-lg border border-[#1C1514]/20 bg-white text-sm text-[#1C1514] focus:outline-none focus:border-[#B54F4D]"
                     />
                     {formErrors.preferredDate && (
@@ -575,20 +433,15 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="booking-notes"
-                      className="block text-xs font-medium text-[#1C1514] mb-1.5"
-                    >
-                      Priority Focus or Questions
+                    <label htmlFor="booking-notes" className="block text-xs font-medium text-[#1C1514] mb-1.5">
+                      Notes or Questions
                     </label>
                     <textarea
                       id="booking-notes"
-                      rows={3}
+                      rows={2}
                       value={bookingForm.notes}
-                      onChange={(e) =>
-                        setBookingForm((p) => ({ ...p, notes: e.target.value }))
-                      }
-                      placeholder="e.g. Afternoon espresso growth, upper-deck private events, or feyaa.pk web launch"
+                      onChange={(e) => setBookingForm((p) => ({ ...p, notes: e.target.value }))}
+                      placeholder="e.g. Shoot timing, upper deck events, or ad budget alignment"
                       className="w-full px-3.5 py-2.5 rounded-lg border border-[#1C1514]/20 bg-white text-sm text-[#1C1514] focus:outline-none focus:border-[#B54F4D]"
                     />
                   </div>
@@ -598,16 +451,22 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
                       type="submit"
                       className="px-6 py-3 rounded-lg bg-[#1C1514] hover:bg-[#322625] text-[#FBF8F6] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      Confirm Strategy Review
+                      Confirm Review Session
                     </button>
                     <span className="text-xs text-[#645654]">
-                      In-person at 61-C Zulfiqar Ave or Google Meet
+                      61C Zulfiqar Ave or Google Meet
                     </span>
                   </div>
                 </form>
               )}
             </div>
           </div>
+
+          {/* Relocated Interactive Scratch Card (Zero Complimentary Service) */}
+          <ScratchOffPrivilege
+            unlocked={scratchUnlocked}
+            onUnlockChange={setScratchUnlocked}
+          />
         </div>
       </section>
     </>
