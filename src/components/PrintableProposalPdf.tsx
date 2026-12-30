@@ -15,9 +15,6 @@ import { CoBrandLockup } from './SeamlessLogos';
 import { formatCurrency } from '../utils/proposalMath';
 
 export const PrintableProposalPdf: React.FC = () => {
-  const threeMonthTotal =
-    COMMERCIAL_CONFIG.monthlyRetainerPkr * COMMERCIAL_CONFIG.initialEngagementMonths;
-
   return (
     <div className="hidden print-only bg-white text-[#1C1514] font-sans">
       {/* PAGE 1: COVER BRIEF, OPPORTUNITY & BRAND AUDIT */}
@@ -334,7 +331,7 @@ export const PrintableProposalPdf: React.FC = () => {
                   {formatCurrency(COMMERCIAL_CONFIG.monthlyRetainerPkr, 'PKR')}
                 </div>
                 <div className="text-[8.5px] text-[#F5C9C8] mt-1">
-                  Per Month · 3 Month Total: {formatCurrency(threeMonthTotal, 'PKR')}
+                  Per Month · All Inclusive Agency Fee
                 </div>
               </div>
             </div>

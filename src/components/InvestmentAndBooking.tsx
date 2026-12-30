@@ -181,15 +181,6 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
                       {summary.engagementMonths} Months
                     </dd>
                   </div>
-                  <div className="flex items-center justify-between gap-4">
-                    <dt className="text-[#FBF8F6]/75">3 Month Total Investment</dt>
-                    <dd
-                      data-testid="term-agency-total"
-                      className="font-mono-tabular font-semibold text-[#EA8B89]"
-                    >
-                      {formatCurrency(summary.initialTermTotalPkr, currency)}
-                    </dd>
-                  </div>
                 </dl>
 
                 <div className="pt-5 space-y-2.5">
