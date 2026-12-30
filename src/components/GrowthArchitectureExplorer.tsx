@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Layers, RotateCcw } from 'lucide-react';
 import { GROWTH_STATIONS } from '../data/feyaaProposalData';
 import {
@@ -15,10 +15,43 @@ const FILTERS: { id: ServiceCategory; label: string }[] = [
   { id: 'conversion', label: 'Conversion & Retention' },
 ];
 
+const LAYER_BANDS = [
+  {
+    id: 'layer-1',
+    label: 'Layer 01 · Brand, Social & Paid Demand',
+    stationIds: ['brand-direction', 'social-management', 'paid-acquisition'],
+    accent: true,
+  },
+  {
+    id: 'layer-2',
+    label: 'Layer 02 · Production & Creator Table',
+    stationIds: ['content-production', 'creator-community'],
+    accent: false,
+  },
+  {
+    id: 'layer-3',
+    label: 'Layer 03 · Local Maps, Booking Flow & Reporting',
+    stationIds: ['local-seo-gbp', 'whatsapp-concierge', 'analytics-retention'],
+    accent: false,
+  },
+] as const;
+
+interface ConnectorLine {
+  id: string;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
 export const GrowthArchitectureExplorer: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<ServiceCategory>('all');
   const [selectedId, setSelectedId] = useState<string>(GROWTH_STATIONS[0].id);
   const [exploded, setExploded] = useState(false);
+
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const nodeRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [connectors, setConnectors] = useState<ConnectorLine[]>([]);
 
   const visibleStations = useMemo(
     () => filterStations(GROWTH_STATIONS, activeFilter),
@@ -29,6 +62,58 @@ export const GrowthArchitectureExplorer: React.FC = () => {
     visibleStations.find((s) => s.id === selectedId) ??
     visibleStations[0] ??
     GROWTH_STATIONS[0];
+
+  const computeConnectors = useCallback(() => {
+    const stageEl = stageRef.current;
+    const activeEl = nodeRefs.current[activeStation.id];
+    if (!stageEl || !activeEl) {
+      setConnectors([]);
+      return;
+    }
+    const stageRect = stageEl.getBoundingClientRect();
+    const activeRect = activeEl.getBoundingClientRect();
+    const x1 = activeRect.left - stageRect.left + activeRect.width / 2;
+    const y1 = activeRect.top - stageRect.top + activeRect.height / 2;
+
+    const nextLines: ConnectorLine[] = [];
+    for (const st of visibleStations) {
+      if (st.id === activeStation.id) continue;
+      const targetEl = nodeRefs.current[st.id];
+      if (!targetEl) continue;
+      const targetRect = targetEl.getBoundingClientRect();
+      nextLines.push({
+        id: st.id,
+        x1,
+        y1,
+        x2: targetRect.left - stageRect.left + targetRect.width / 2,
+        y2: targetRect.top - stageRect.top + targetRect.height / 2,
+      });
+    }
+    setConnectors(nextLines);
+  }, [activeStation.id, visibleStations]);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(computeConnectors);
+    const timer = window.setTimeout(computeConnectors, 260);
+    const stageEl = stageRef.current;
+    if (!stageEl || typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', computeConnectors);
+      return () => {
+        cancelAnimationFrame(raf);
+        window.clearTimeout(timer);
+        window.removeEventListener('resize', computeConnectors);
+      };
+    }
+    const observer = new ResizeObserver(computeConnectors);
+    observer.observe(stageEl);
+    window.addEventListener('resize', computeConnectors);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+      observer.disconnect();
+      window.removeEventListener('resize', computeConnectors);
+    };
+  }, [computeConnectors, exploded]);
 
   const handleFilterChange = (category: ServiceCategory) => {
     setActiveFilter(category);
@@ -132,125 +217,109 @@ export const GrowthArchitectureExplorer: React.FC = () => {
               </span>
             </div>
 
-            <div className="relative w-full min-h-[380px] sm:min-h-[440px] rounded-lg bg-[#1A1312] border border-[#FBF8F6]/10 overflow-hidden p-4">
-              {/* Architectural Grid & Zulfiqar Floorplan Geometry */}
+            <div
+              ref={stageRef}
+              className={`relative w-full rounded-lg bg-[#1A1312] border border-[#FBF8F6]/10 overflow-hidden p-4 sm:p-5 flex flex-col justify-center transition-all duration-300 ${
+                exploded ? 'gap-7 sm:gap-9 py-6 sm:py-8' : 'gap-3.5 sm:gap-4'
+              }`}
+            >
+              {/* Subtle Architectural Grid Background */}
               <svg
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full pointer-events-none"
               >
                 <defs>
-                  <pattern id="bpGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <pattern id="bpGrid" width="36" height="36" patternUnits="userSpaceOnUse">
                     <path
-                      d="M 10 0 L 0 0 0 10"
+                      d="M 36 0 L 0 0 0 36"
                       fill="none"
-                      stroke="rgba(251,248,246,0.04)"
-                      strokeWidth="0.3"
+                      stroke="rgba(251,248,246,0.045)"
+                      strokeWidth="1"
                     />
                   </pattern>
                 </defs>
-                <rect width="100" height="100" fill="url(#bpGrid)" />
+                <rect width="100%" height="100%" fill="url(#bpGrid)" />
 
-                {/* Architectural Zone Frames */}
-                <rect
-                  x="8"
-                  y="10"
-                  width="84"
-                  height={exploded ? '24' : '28'}
-                  rx="2"
-                  fill="rgba(234,139,137,0.03)"
-                  stroke="rgba(234,139,137,0.22)"
-                  strokeWidth="0.35"
-                  strokeDasharray="1.4 1"
-                />
-                <rect
-                  x="8"
-                  y={exploded ? '40' : '42'}
-                  width="84"
-                  height="22"
-                  rx="2"
-                  fill="rgba(251,248,246,0.02)"
-                  stroke="rgba(251,248,246,0.16)"
-                  strokeWidth="0.35"
-                />
-                <rect
-                  x="8"
-                  y={exploded ? '68' : '66'}
-                  width="84"
-                  height="24"
-                  rx="2"
-                  fill="rgba(251,248,246,0.02)"
-                  stroke="rgba(251,248,246,0.16)"
-                  strokeWidth="0.35"
-                />
-
-                {/* Connection lines from active station to neighboring stations */}
-                {visibleStations.map((st) => {
-                  if (st.id === activeStation.id) return null;
-                  const yA = exploded
-                    ? activeStation.coordinates.y + (activeStation.layerDepth - 2) * 5
-                    : activeStation.coordinates.y;
-                  const yB = exploded
-                    ? st.coordinates.y + (st.layerDepth - 2) * 5
-                    : st.coordinates.y;
-                  return (
-                    <line
-                      key={st.id}
-                      x1={activeStation.coordinates.x}
-                      y1={yA}
-                      x2={st.coordinates.x}
-                      y2={yB}
-                      stroke="rgba(234,139,137,0.28)"
-                      strokeWidth="0.35"
-                      strokeDasharray="1.2 1.2"
-                    />
-                  );
-                })}
+                {/* Live center to center connection lines from active station */}
+                {connectors.map((line) => (
+                  <line
+                    key={line.id}
+                    x1={line.x1}
+                    y1={line.y1}
+                    x2={line.x2}
+                    y2={line.y2}
+                    stroke="rgba(234,139,137,0.34)"
+                    strokeWidth="1.25"
+                    strokeDasharray="5 5"
+                  />
+                ))}
               </svg>
 
-              {/* Layer Labels */}
-              <div className="relative z-10 pointer-events-none flex flex-col justify-between h-full text-[11px] text-[#FBF8F6]/45 font-mono-tabular">
-                <div className="pl-2 pt-1">Layer 01 · Brand, Social & Paid Demand</div>
-                <div className="pl-2">Layer 02 · Ground Lounge, Kitchen & Creator Table</div>
-                <div className="pl-2 pb-1">Layer 03 · Local Maps, Booking Flow & Reporting</div>
-              </div>
-
-              {/* Interactive Station Nodes */}
-              {GROWTH_STATIONS.map((station) => {
-                const isVisible = visibleStations.some((v) => v.id === station.id);
-                const isSelected = activeStation.id === station.id;
-                const adjustedY = exploded
-                  ? Math.max(14, Math.min(86, station.coordinates.y + (station.layerDepth - 2) * 5))
-                  : station.coordinates.y;
+              {/* Aligned Architectural Layer Bands */}
+              {LAYER_BANDS.map((band) => {
+                const bandStations = band.stationIds
+                  .map((id) => GROWTH_STATIONS.find((s) => s.id === id))
+                  .filter((s): s is (typeof GROWTH_STATIONS)[number] => Boolean(s));
 
                 return (
-                  <button
-                    key={station.id}
-                    type="button"
-                    disabled={!isVisible}
-                    onClick={() => setSelectedId(station.id)}
-                    style={{
-                      left: `${station.coordinates.x}%`,
-                      top: `${adjustedY}%`,
-                    }}
-                    aria-label={`Select ${station.number}. ${station.title}`}
-                    aria-pressed={isSelected}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 transition-all duration-200 cursor-pointer flex items-center gap-2 px-3 py-2 rounded-lg border text-left ${
-                      !isVisible
-                        ? 'opacity-20 pointer-events-none scale-95 border-[#FBF8F6]/10 bg-[#1C1514]'
-                        : isSelected
-                          ? 'bg-[#EA8B89] text-[#1C1514] border-[#EA8B89] shadow-lg scale-105'
-                          : 'bg-[#2A201F]/95 text-[#FBF8F6] border-[#FBF8F6]/20 hover:border-[#EA8B89]/70'
-                    }`}
+                  <div
+                    key={band.id}
+                    data-layer-band={band.id}
+                    className={`relative z-10 rounded-xl px-4 sm:px-5 pt-3.5 pb-5 transition-all duration-300 ${
+                      band.accent
+                        ? 'bg-[#EA8B89]/[0.04] border border-dashed border-[#EA8B89]/35'
+                        : 'bg-[#FBF8F6]/[0.025] border border-[#FBF8F6]/15'
+                    } ${exploded ? 'shadow-[0_14px_30px_-18px_rgba(0,0,0,0.85)]' : ''}`}
                   >
-                    <span className="font-mono-tabular text-xs font-semibold shrink-0">
-                      {station.number}
-                    </span>
-                    <span className="hidden sm:inline text-xs font-medium whitespace-nowrap">
-                      {station.shortLabel}
-                    </span>
-                  </button>
+                    <div
+                      className={`text-[11px] font-mono-tabular mb-3.5 tracking-wide ${
+                        band.accent ? 'text-[#F5C9C8]/80' : 'text-[#FBF8F6]/55'
+                      }`}
+                    >
+                      {band.label}
+                    </div>
+
+                    <div
+                      className={`grid gap-2.5 sm:gap-3.5 ${
+                        bandStations.length === 2
+                          ? 'grid-cols-2 sm:max-w-[72%] sm:mx-auto'
+                          : 'grid-cols-3'
+                      }`}
+                    >
+                      {bandStations.map((station) => {
+                        const isVisible = visibleStations.some((v) => v.id === station.id);
+                        const isSelected = activeStation.id === station.id;
+
+                        return (
+                          <button
+                            key={station.id}
+                            ref={(el) => {
+                              nodeRefs.current[station.id] = el;
+                            }}
+                            type="button"
+                            disabled={!isVisible}
+                            onClick={() => setSelectedId(station.id)}
+                            aria-label={`Select ${station.number}. ${station.title}`}
+                            aria-pressed={isSelected}
+                            className={`relative z-20 transition-all duration-200 cursor-pointer flex items-center justify-center sm:justify-start gap-2 px-2.5 sm:px-3.5 py-2.5 rounded-lg border text-left min-w-0 ${
+                              !isVisible
+                                ? 'opacity-25 pointer-events-none scale-95 border-[#FBF8F6]/10 bg-[#1C1514]'
+                                : isSelected
+                                  ? 'bg-[#EA8B89] text-[#1C1514] border-[#EA8B89] shadow-lg scale-[1.03]'
+                                  : 'bg-[#2A201F]/95 text-[#FBF8F6] border-[#FBF8F6]/20 hover:border-[#EA8B89]/70'
+                            }`}
+                          >
+                            <span className="font-mono-tabular text-xs font-semibold shrink-0">
+                              {station.number}
+                            </span>
+                            <span className="hidden sm:inline text-xs font-medium truncate">
+                              {station.shortLabel}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 );
               })}
             </div>
