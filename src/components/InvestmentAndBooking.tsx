@@ -15,6 +15,7 @@ import {
 import {
   calculatePackageTotal,
   formatCurrency,
+  formatDisplayDate,
   validateBookingInput,
   type BookingInput,
 } from '../utils/proposalMath';
@@ -305,12 +306,12 @@ export const InvestmentAndBooking: React.FC<InvestmentAndBookingProps> = ({
                     Thank you, {bookingSubmitted.fullName}.
                   </h3>
                   <p className="text-sm text-[#645654] leading-relaxed">
-                    Your preferred date (<span className="font-mono-tabular text-[#1C1514] font-medium">{bookingSubmitted.preferredDate}</span>) for the {formatCurrency(summary.monthlyRetainerPkr, currency)}/mo all inclusive package is ready to confirm via WhatsApp.
+                    Your preferred date (<span className="font-mono-tabular text-[#1C1514] font-medium">{formatDisplayDate(bookingSubmitted.preferredDate)}</span>) for the {formatCurrency(summary.monthlyRetainerPkr, currency)}/mo all inclusive package is ready to confirm via WhatsApp.
                   </p>
                   <div className="flex flex-wrap gap-3 pt-2">
                     <a
                       href={`${AGENCY_INFO.whatsappLink}?text=${encodeURIComponent(
-                        `Hello Rex Media, this is ${bookingSubmitted.fullName} from Feyaa Cafe. We would like to review the PKR 350,000 monthly growth proposal on ${bookingSubmitted.preferredDate}.`,
+                        `Hello Rex Media, this is ${bookingSubmitted.fullName} from Feyaa Cafe. We would like to review the PKR 350,000 monthly growth proposal on ${formatDisplayDate(bookingSubmitted.preferredDate)}.`,
                       )}`}
                       target="_blank"
                       rel="noreferrer"

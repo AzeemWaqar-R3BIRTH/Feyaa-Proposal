@@ -79,6 +79,33 @@ export function formatCurrency(amountPkr: number, currency: 'PKR' | 'USD'): stri
   return `PKR ${amountPkr.toLocaleString('en-US')}`;
 }
 
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+export function formatDisplayDate(isoDate: string): string {
+  const parts = isoDate.trim().split('-');
+  if (parts.length !== 3) return isoDate.replace(/[-–—]/g, ' ');
+  const year = Number(parts[0]);
+  const monthIdx = Number(parts[1]) - 1;
+  const day = Number(parts[2]);
+  if (!Number.isInteger(year) || !Number.isInteger(day) || monthIdx < 0 || monthIdx > 11) {
+    return isoDate.replace(/[-–—]/g, ' ');
+  }
+  return `${day} ${MONTH_NAMES[monthIdx]} ${year}`;
+}
+
 export function validateBookingInput(input: BookingInput): BookingValidationResult {
   const errors: Partial<Record<keyof BookingInput, string>> = {};
 

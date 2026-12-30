@@ -5,6 +5,7 @@ import {
   calculateScratchRevealState,
   filterStations,
   formatCurrency,
+  formatDisplayDate,
   stepStationId,
   validateBookingInput,
   type GrowthStation,
@@ -88,6 +89,12 @@ test('calculatePackageTotal computes all inclusive 3 month total at PKR 350,000'
 test('formatCurrency formats PKR and USD cleanly', () => {
   assert.equal(formatCurrency(350000, 'PKR'), 'PKR 350,000');
   assert.equal(formatCurrency(278000, 'USD'), '$1,000');
+});
+
+test('formatDisplayDate formats ISO dates without hyphens', () => {
+  assert.equal(formatDisplayDate('2026-01-15'), '15 January 2026');
+  assert.equal(formatDisplayDate('2027-12-03'), '3 December 2027');
+  assert.doesNotMatch(formatDisplayDate('2026-01-15'), /[-–—]/);
 });
 
 test('validateBookingInput rejects invalid input and accepts valid details', () => {
